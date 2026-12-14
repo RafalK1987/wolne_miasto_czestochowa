@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffd329"><meta name="description" content="Wolne Miasto Częstochowa – stowarzyszenie, rozmowy o mieście i kontakt z mieszkańcami."><title>Wolne Miasto Częstochowa</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="wejscie.css">
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffd329"><meta name="description" content="Wolne Miasto Częstochowa – stowarzyszenie, rozmowy o mieście i kontakt z mieszkańcami."><link rel="preload" href="chakra.ttf" as="font" type="font/ttf" crossorigin><title>Wolne Miasto Częstochowa</title><link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="wejscie.css?v=4">
 <script>
-if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  document.documentElement.classList.add("premiere");
-  window.introSafety = setTimeout(() => document.documentElement.classList.remove("premiere"), 9000);
+if ((!location.hash || location.hash === "#start") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  document.documentElement.classList.add("intro-pending");
+  window.introSafety = setTimeout(() => document.documentElement.classList.remove("intro-pending"), 9000);
 }
 </script>
-<script defer src="orbita.js"></script><script defer src="miasto.js"></script></head><body id="start">
+<script defer src="orbita.js"></script><script defer src="miasto.js?v=5"></script></head><body id="start">
 <div id="curtain" aria-hidden="true">
   <canvas id="stars"></canvas>
   <div class="city-sign">
@@ -48,39 +49,35 @@ if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
 </div>
 <button type="button" id="skip-intro">Pomiń wstęp</button>
 <a class="skip" href="#tresc">Przejdź do treści</a>
-<header><div class="wrap bar"><a class="brand" href="#start" aria-label="Wolne Miasto Częstochowa – początek strony"><span class="mark" aria-hidden="true">W</span><strong>Wolne Miasto<br>Częstochowa</strong></a><nav aria-label="Główna nawigacja"><a href="#materialy">Materiały</a><a href="#o-nas">O stowarzyszeniu</a><a href="#kontakt">Kontakt</a></nav><a class="social" href="https://www.facebook.com/wolnemiastoczestochowa/"><b aria-hidden="true">f</b> Facebook</a></div></header>
-<main id="tresc"><section class="hero"><div class="wrap intro"><div class="lead"><div class="eyebrow"><i></i> Stowarzyszenie</div><h1><span>Wolne</span> <span>Miasto</span> <span><em>Częstochowa.</em></span></h1><p>Sprawy miasta z perspektywy mieszkańców. Poznaj stowarzyszenie i dołącz do rozmowy o Częstochowie.</p><a class="button" href="#materialy">Odkryj tematy</a>
-</div><div class="scene">
-  <div class="rotor">
-    <figure class="landmark face front">
-      <div class="orbit"><div class="city-light"><button class="reveal js-only" type="button" aria-pressed="false" aria-label="Pokaż zdjęcie w pełnym kolorze" title="Pokaż zdjęcie w pełnym kolorze"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button><img src="ratusz.webp" width="1000" height="750" alt="Wieża ratusza nad placem Biegańskiego"></div></div>
-      <a class="shortcut news" href="#materialy" data-topic="aktualnosci"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-5 4v-4H3z M7 9h10 M7 12h6"/></svg>Aktualności</a>
-      <a class="shortcut talks" href="#materialy" data-topic="rozmowy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2 M12 19v3 M8 22h8"/></svg>Rozmowy</a>
-      <a class="shortcut civic" href="#materialy" data-topic="miasto"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6z M5 11v7 M10 11v7 M14 11v7 M19 11v7 M3 21h18"/></svg>Miasto</a>
-      <figcaption><span class="pin" aria-hidden="true"></span><strong>Ratusz miejski</strong><span>Plac Biegańskiego</span></figcaption>
-    </figure>
-  </div>
-</div></div></section>
-<section class="wrap materials" id="materialy"><div class="sectiontitle"><div class="eyebrow"><i></i> Z życia miasta</div><h2>Wybierz swój temat</h2></div>
-<div class="filters js-only" role="group" aria-label="Filtruj materiały"><button data-filter="all" aria-pressed="true">Wszystkie</button><button data-filter="aktualnosci" aria-pressed="false">Aktualności</button><button data-filter="rozmowy" aria-pressed="false">Rozmowy</button><button data-filter="miasto" aria-pressed="false">Informacje miejskie</button></div><span class="sr" id="results" role="status"></span><div class="topics"><article class="topic" data-category="aktualnosci">
-   <div class="rotor">
-     <div class="front face"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-5 4v-4H3z M7 9h10 M7 12h6"/></svg></span><small>Aktualności</small><h3>O czym rozmawia Częstochowa?</h3></div>
-     <div class="reverse face"><strong>O czym rozmawia Częstochowa?</strong><p>Wpisy stowarzyszenia i komentarze mieszkańców na Facebooku.</p><a href="https://www.facebook.com/wolnemiastoczestochowa/">Zobacz wpisy</a></div>
-   </div>
-   <button class="switch js-only" aria-expanded="false" aria-label="Pokaż opis – O czym rozmawia Częstochowa?"><span class="toggle" aria-hidden="true"></span></button>
- </article><article class="topic" data-category="rozmowy">
-   <div class="rotor">
-     <div class="front face"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2 M12 19v3 M8 22h8"/></svg></span><small>Rozmowa · NaWylot TV</small><h3>Marek Drygas o stadionie i mieście</h3></div>
-     <div class="reverse face"><strong>Marek Drygas o stadionie i mieście</strong><p>Wywiad z prezesem stowarzyszenia o miejscu sportu w Częstochowie.</p><a href="https://nawylot.tv/marek-drygas-musimy-pokazac-ze-czestochowa-moze-slynac-takze-ze-stadionu-rozmowa/">Przeczytaj rozmowę</a></div>
-   </div>
-   <button class="switch js-only" aria-expanded="false" aria-label="Pokaż opis – Marek Drygas o stadionie i mieście"><span class="toggle" aria-hidden="true"></span></button>
- </article><article class="topic" data-category="miasto">
-   <div class="rotor">
-     <div class="front face"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6z M5 11v7 M10 11v7 M14 11v7 M19 11v7 M3 21h18"/></svg></span><small>Informacje miejskie</small><h3>Komunikaty z ratusza</h3></div>
-     <div class="reverse face"><strong>Komunikaty z ratusza</strong><p>Ogłoszenia, wydarzenia i informacje urzędowe w serwisie miejskim.</p><a href="https://www.czestochowa.pl/">Odwiedź serwis miasta</a></div>
-   </div>
-   <button class="switch js-only" aria-expanded="false" aria-label="Pokaż opis – Komunikaty z ratusza"><span class="toggle" aria-hidden="true"></span></button>
- </article></div></section>
-<section class="about" id="o-nas"><div class="wrap aboutgrid"><div><div class="eyebrow"><i></i> O stowarzyszeniu</div><h2>Rozmowa o naszym mieście</h2></div><div><p>Wolne Miasto Częstochowa to lokalne stowarzyszenie. Jego działalność można śledzić na Facebooku, a głos jego przedstawicieli pojawia się również w lokalnych mediach.</p><p>Wybierz materiał, żeby przejść do pełnej rozmowy lub zabrać głos pod wpisem.</p></div></div></section>
-<section id="kontakt" class="wrap contact"><div><div class="eyebrow"><i></i> Kontakt</div><h2>Masz temat z Częstochowy?</h2><p>Otwórz profil stowarzyszenia i wybierz opcję wysłania wiadomości.</p></div><a class="button" href="https://www.facebook.com/wolnemiastoczestochowa/">Przejdź do profilu</a></section></main>
-<footer><div class="wrap"><b>Wolne Miasto Częstochowa</b><details><summary>Fotografia i licencja</summary><div id="credits">Fotografia z Wikimedia Commons.<p><a href="https://commons.wikimedia.org/wiki/File:Cz%C4%99stochowski_ratusz_2.JPG">Ratusz</a> – Geociekawostki, <a href="https://creativecommons.org/licenses/by-sa/3.0/pl/">CC BY-SA 3.0/pl</a>.</p></div></details></div></footer></body></html>
+<header class="bar"><div class="wrap">
+<a class="brand" href="#start" aria-label="WMC – Wolne Miasto Częstochowa – początek strony">
+<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ffca12"/><path d="M5 36h38M9 35V23h10V12l5-4 5 4v11h10v12M19 23v12m10-12v12M14 27v5m20-5v5M24 23v12" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="24" cy="16" r="2"/></svg>WMC</a>
+<button id="menu" aria-controls="sections" aria-expanded="false">Menu</button>
+<nav id="sections" aria-label="Główna"><a href="#tematy">Sprawy miasta</a><a href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a></nav>
+<a class="social" href="https://www.facebook.com/wolnemiastoczestochowa/">Facebook <span aria-hidden="true"><svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M2 12H22M14 4L22 12L14 20" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+</div></header>
+<main id="tresc" tabindex="-1">
+<section class="hero">
+<img class="scene" width="1774" height="887" src="plac.webp" alt="Ilustracja placu Biegańskiego z ratuszem i pomnikiem Piłsudskiego w złotym świetle" fetchpriority="high">
+<div class="lead">
+
+<h1><span>Wolne Miasto</span> <span>Częstochowa</span></h1>
+<p>Stowarzyszenie mieszkańców Częstochowy</p>
+<a class="button" href="#tematy">Zobacz tematy <span aria-hidden="true"><svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path transform="rotate(90 12 12)" d="M2 12H22M14 4L22 12L14 20" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+</div></section>
+<section class="wrap block" id="tematy">
+
+<h2>Sprawy miasta</h2>
+<a class="row" href="https://www.facebook.com/wolnemiastoczestochowa/"><small>Facebook</small><div><h3>Wpisy stowarzyszenia</h3><p>Zobacz, o czym rozmawiają mieszkańcy, i dołącz do dyskusji.</p></div><i aria-hidden="true"><svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M2 12H22M14 4L22 12L14 20" fill="none" stroke="currentColor" stroke-width="2"/></svg></i></a>
+<a class="row" href="https://nawylot.tv/marek-drygas-musimy-pokazac-ze-czestochowa-moze-slynac-takze-ze-stadionu-rozmowa/"><small>NaWylot TV</small><div><h3>Marek Drygas o stadionie</h3><p>Przeczytaj rozmowę z prezesem stowarzyszenia o roli sportu w Częstochowie.</p></div><i aria-hidden="true"><svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M2 12H22M14 4L22 12L14 20" fill="none" stroke="currentColor" stroke-width="2"/></svg></i></a>
+<a class="row" href="https://www.czestochowa.pl/"><small>Urząd Miasta</small><div><h3>Komunikaty z ratusza</h3><p>Zobacz ogłoszenia i zapowiedzi wydarzeń w serwisie miejskim.</p></div><i aria-hidden="true"><svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M2 12H22M14 4L22 12L14 20" fill="none" stroke="currentColor" stroke-width="2"/></svg></i></a>
+</section>
+<section id="o-nas"><figure><img width="1000" height="752" src="ratusz.webp" loading="lazy" alt="Ratusz w Częstochowie"><button>Pokaż w kolorze</button><a class="info" href="#autor" aria-label="Autor i licencja zdjęcia oraz ilustracji" title="Autor i licencja">i</a></figure><aside id="autor" aria-label="Autor i licencja"><p><a href="https://commons.wikimedia.org/wiki/File:Cz%C4%99stochowski_ratusz_2.JPG">Ratusz</a> – Geociekawostki, Wikimedia Commons. Fotografia oraz ilustracja opracowana na jej podstawie z użyciem AI są dostępne na licencji <a href="https://creativecommons.org/licenses/by-sa/3.0/pl/">CC BY-SA 3.0 PL</a>.</p><a href="#o-nas">Zamknij</a></aside>
+<div class="copy"><h2>O mieście z mieszkańcami</h2><p>W stowarzyszeniu Wolne Miasto Częstochowa rozmawiamy o tym, jak decyzje władz miasta wpływają na codzienne życie mieszkańców.</p><p>Na Facebooku dzielimy się naszym zdaniem. Napisz w komentarzu, jak wygląda sytuacja w Twojej dzielnicy.</p><a href="#kontakt">Skontaktuj się z nami <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path transform="rotate(90 12 12)" d="M2 12H22M14 4L22 12L14 20" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+</section>
+<section id="kontakt"><div class="wrap"><h2>Masz temat z Częstochowy?</h2>
+<p>Napisz do nas na Facebooku. Podaj miejsce i opisz, co się dzieje.</p>
+<a class="button" href="https://www.facebook.com/wolnemiastoczestochowa/">Przejdź do Facebooka <span aria-hidden="true"><svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M2 12H22M14 4L22 12L14 20" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a></div></section>
+</main>
+<footer><div class="wrap"><b>Wolne Miasto Częstochowa</b><a href="#start">Na górę <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path transform="rotate(-90 12 12)" d="M2 12H22M14 4L22 12L14 20" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div></footer>
+</body></html>
