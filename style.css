@@ -23,7 +23,19 @@ nav a:hover,.copy a:hover{background-size:100% 4px}
 .bar-links ul{list-style:none;padding:0;margin:0}
 .bar-links li a{width:44px;justify-content:center;border-radius:4px}
 .bar-links li a:is(:hover,:focus-visible){background:var(--yellow);color:var(--ink)}
-.bar-links svg{fill:currentColor}
+/* Simple Icons 16.41.0 (CC0): https://github.com/simple-icons/simple-icons/tree/16.41.0/icons */
+.youtube{--icon:url("icons/simple-icons/youtube.svg")}
+.tiktok{--icon:url("icons/simple-icons/tiktok.svg")}
+.instagram{--icon:url("icons/simple-icons/instagram.svg")}
+.facebook{--icon:url("icons/simple-icons/facebook.svg")}
+.bar-links li a::before,.profiles a::before{
+  content:"";width:22px;height:22px;flex:none;background:currentColor;
+  -webkit-mask:var(--icon) center/contain no-repeat;
+  mask:var(--icon) center/contain no-repeat;
+}
+@media(forced-colors:active){
+.bar-links li a::before,.profiles a::before{forced-color-adjust:none;background:LinkText}
+}
 .candidate{gap:7px;white-space:nowrap}
 @media(min-width:851px) and (max-width:960px){
 nav{gap:16px}
@@ -73,7 +85,7 @@ footer a:is(:hover,:focus-visible){text-decoration:underline;outline-color:var(-
 footer .arrow{color:var(--yellow)}
 .profiles{display:grid;grid-template-columns:repeat(4,max-content);gap:0 24px;margin:0;padding:0;list-style:none}
 .profiles a{gap:8px}
-.profiles svg{fill:var(--yellow)}
+.profiles a::before{color:var(--yellow)}
 @media(max-width:1050px) and (min-width:851px),(max-width:560px){
 .profiles{grid-template-columns:repeat(2,1fr)}
 }
