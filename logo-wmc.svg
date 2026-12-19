@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="608" height="608" viewBox="0 0 608 608" role="img" aria-labelledby="wmc-title">
+  <title id="wmc-title">Wolne Miasto Częstochowa</title>
+  <circle cx="304" cy="304" r="304" fill="#f9bb06"/>
+  <g fill="#fff">
+    <polygon points="68,203 116,203 143,306 118,388"/>
+    <polygon points="123,404 184,203 224,203 264,337 303,203 363,203 406,320
+                     449,203 503,203 545,404 495,404 468,290 430,404 380,404
+                     341,290 311,404 240,404 204,290 168,404"/>
+  </g>
+</svg>
